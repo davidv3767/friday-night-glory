@@ -7,8 +7,8 @@ body {
     margin: 0;
     text-align: center;
     background-color: #f4f6f9;
-    gap: 10px;
-    font-family: "Courier New", monospace;
+    gap: 15px;
+    font-family: "Press Start 2P", monospace;
 }
 
 h1, h2, p {
@@ -20,7 +20,7 @@ a {
 }
 
 p2 {
-    gap:5px;
+    gap: 5px
 }
 
 .menu-button {
@@ -30,7 +30,7 @@ p2 {
     border: none;
     padding: 10px 20px;
     border-radius: 4px;
-    font-family: "Courier New", monospace;
+    font-family: "VT323", monospace;
     font-size: 1rem;
     /* Core setup process */
     color: #ffffff;

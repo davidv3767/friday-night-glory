@@ -123,7 +123,10 @@ function createRegion() {
 
 // This decides one's chance of winning/losing
 function wlIndex() {
-    let randomNum = 0; // will change later
-    let opposingTeam = regionTeams[0];
-    let oppStats = [opposingTeam["skill"], opposingTeam["luck"]]
+    /* Factors: 
+    1. Team Happiness
+    2. Team Skill (each player)
+    3. Student Duties (GPA etc.)
+    4. Opponent's Skill (collectively)
+    5. Past Performance */
 }
