@@ -19,8 +19,9 @@ a {
     text-decoration: none;
 }
 
-p2 {
-    gap: 5px
+ros {
+    font-size: 12pt;
+    gap: 2px;
 }
 
 .menu-button {

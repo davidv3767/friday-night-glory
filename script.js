@@ -92,6 +92,10 @@ async function displayRandomRoster() {
 function checkForSetupFinish() {
     if (ownTeam && ownTeam.length > 0 && roster && roster.length > 0) {
         createRegion();
+        window.location.href = 'regularseason.html';
+    } else {
+        alert("Please choose team name/color scheme & roster be fore moving on!")
+        return;
     }
 }
 
