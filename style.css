@@ -1,27 +1,37 @@
 body {
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
     margin: 0;
     text-align: center;
     background-color: #f4f6f9;
     gap: 15px;
     font-family: "Press Start 2P", monospace;
+    justify-content: center;
+    padding: 20px;
 }
 
 h1, h2, p {
-    margin: 10px; 
+    margin: 10px;
 }
 
 a {
     text-decoration: none;
 }
 
-ros {
-    font-size: 12pt;
-    gap: 2px;
+.ros-full {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 10px 15px;
+    width: 100%;
+    max-width: 1000px;
+    text-align: left;
+}
+
+.ros {
+    line-height: 1.4vh;
+    font-size: clamp(0.75rem, 2vw, 1rem);
 }
 
 .menu-button {
