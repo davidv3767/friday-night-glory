@@ -3,6 +3,7 @@ let ownTeam;
 let roster;
 let regionTeams = [];
 let regionSchedule = [];
+let developersChoice = false;
 
 // Retrieves data from customization.json
 async function retrieveJSON() {
@@ -29,8 +30,10 @@ function randomName() {
 } 
 
 // Retrieves a team name/colors
-function randomTeam() {
-    const choice = String(Math.floor(Math.random() * 50) + 1);
+function getTeam(choice) {
+    if (choice == "random") {
+        choice = String(Math.floor(Math.random() * 50) + 1);
+    }
     const team = customization_data.teams[choice];
     team["wins"] = 0;
     team["losses"] = 0;
@@ -53,10 +56,32 @@ function randomRoster() {
     return roster;
 }
 
-// Updates team to HTML
-async function displayRandomTeam() {
+// Asks for prompt of choice/random team & updates team info to HTML
+async function displayTeam() {
     await retrieveJSON();
-    ownTeam = randomTeam();
+    let input = prompt('Please enter a team name, a number between 1-50, or the word "random". Not following this will give you a random team.')
+    if (input) {
+        if (input === "random") {
+            ownTeam = getTeam("random");   
+        } else if (Number(input) >= 1 && Number(input) <= 50) {
+            ownTeam = getTeam(input);
+        } else if (input == "you know me") {
+            developersTeam();
+        } else {
+            let foundEntry = Object.entries(customization_data.teams).find(function(entry) {
+                let team = entry[1];
+                return team.name.toLowerCase().includes(inputInLowerCase);
+            });
+            if (foundEntry) {
+                let teamNum = foundEntry[0];
+                ownTeam = getTeam(teamNum);
+            } else {
+                ownTeam = getTeam("random");
+            }
+        }
+    } else {    
+        ownTeam = getTeam("random");
+    }
     if (ownTeam) {
         document.getElementById("ownteam-name").innerText = ownTeam["name"];
         document.getElementById("ownteam-color1").innerText = ownTeam["primary color"];
@@ -64,37 +89,48 @@ async function displayRandomTeam() {
     }
 }
 
+// A function for me, the developer, to easily have my preferences (easter egg)
+function developersTeam() {
+    ownTeam = getTeam("1");
+    roster = randomRoster();
+    roster[0] = "Robert Duckington";
+    roster[1] = "Richard Duckington";
+    developersChoice = true;
+}
+
 // Updates roster to HTML
 async function displayRandomRoster() {
     await retrieveJSON();
     roster = randomRoster();
-    if (roster) {
-        document.getElementById("QB").innerText = roster[0];
-        document.getElementById("RB").innerText = roster[1];
-        document.getElementById("WR1").innerText = roster[2];
-        document.getElementById("WR2").innerText = roster[3];
-        document.getElementById("TE").innerText = roster[4];
-        document.getElementById("OL").innerText = roster[5];
-        document.getElementById("DL").innerText = roster[6];
-        document.getElementById("LB").innerText = roster[7];
-        document.getElementById("CB").innerText = roster[8];
-        document.getElementById("S").innerText = roster[9];
-        document.getElementById("K").innerText = roster[10];
-        document.getElementById("SB1").innerText = roster[11];
-        document.getElementById("SB2").innerText = roster[12];
-        document.getElementById("SB3").innerText = roster[13];
-        document.getElementById("SB4").innerText = roster[14];
-        document.getElementById("SB5").innerText = roster[15];
+    if (developersChoice) {
+        roster[0] = "Robert Duckington";
+        roster[1] = "Richard Duckington";
     }
+    document.getElementById("QB").innerText = roster[0];
+    document.getElementById("RB").innerText = roster[1];
+    document.getElementById("WR1").innerText = roster[2];
+    document.getElementById("WR2").innerText = roster[3];
+    document.getElementById("TE").innerText = roster[4];
+    document.getElementById("OL").innerText = roster[5];
+    document.getElementById("DL").innerText = roster[6];
+    document.getElementById("LB").innerText = roster[7];
+    document.getElementById("CB").innerText = roster[8];
+    document.getElementById("S").innerText = roster[9];
+    document.getElementById("K").innerText = roster[10];
+    document.getElementById("SB1").innerText = roster[11];
+    document.getElementById("SB2").innerText = roster[12];
+    document.getElementById("SB3").innerText = roster[13];
+    document.getElementById("SB4").innerText = roster[14];
+    document.getElementById("SB5").innerText = roster[15];
 }
 
 // This checks if everything was done for setup.html
 function checkForSetupFinish() {
-    if (ownTeam && ownTeam.length > 0 && roster && roster.length > 0) {
+    if (ownTeam && roster && roster.length > 0) {
         createRegion();
         window.location.href = 'regularseason.html';
     } else {
-        alert("Please choose team name/color scheme & roster be fore moving on!")
+        alert("Please choose team name/color scheme & roster before moving on!")
         return;
     }
 }
@@ -103,11 +139,11 @@ function checkForSetupFinish() {
 function createRegion() {
     let regionNames = []
     for (let i = 0; i < 15; i++) {
-        let regionTeam = randomTeam();
+        let regionTeam = getTeam("random");
         regionTeam["roster"] = randomRoster();
         regionTeam["skill"] = Math.floor(Math.random() * 20) + 1;
         regionTeam["luck"] = Math.floor(Math.random() * 5) + 1;
-        if (regionTeam["name"] != ownTeam["name"] && !regionNames.has(regionTeam["name"])) { 
+        if (regionTeam["name"] != ownTeam["name"] && !regionNames.includes(regionTeam["name"])) { 
             regionNames.push(regionTeam["name"])
             regionTeams.push(regionTeam);
         } else {
