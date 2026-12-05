@@ -1,0 +1,47 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #080808;
+    color: #ffffff;
+    font-family: "Press Start 2P", monospace;
+    margin: 0;
+    padding: 20px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(150px, auto));
+    gap: 15px;
+    height: 100dvh;
+    padding: 15px;
+    width: 100vw;
+}
+
+.card {
+    background: #080808;
+    border: 1px solid #333333;
+    padding: 15px;
+    border-radius: 7px;
+    text-align: center;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+}
+
+.header {
+    grid-row: 1;
+    grid-column: 2;
+}
+
+.ros-full {
+    text-align: center; 
+}
+
+.ros {
+    line-height: 1.5;
+    font-size: clamp(0.65rem, 1.5vw, 0.9rem);
+}

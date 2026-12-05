@@ -162,7 +162,7 @@ function createRegion() {
 }
 
 // This decides one's chance of winning/losing
-function wlIndex() {
+function winIndex() {
     /* Factors: 
     1. Team Happiness
     2. Team Skill (each player)

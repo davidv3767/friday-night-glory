@@ -2,64 +2,66 @@
 <html lang="en">  
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FNG Management Dashboard</title>
-    <link rel="stylesheet" href="style.css"> 
-    <style>
-        body {
-            background-color: #121212;
-            color: #ffffff;
-            font-family: "Press Start 2P", monospace;
-            margin: 0;
-            padding: 20px;
-        }
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            grid-template-rows: 1fr 3fr 1fr;
-            grid-gap: 15px;
-            margin: 0;
-        }
-        .card {
-            background: #121212;
-            border: 1px solid #333333;
-            padding: 15px;
-            border-radius: 7px;
-            text-align: center;
-        }
-        .header {
-            grid-row: 1;
-            grid-column: 2;
-        }
-    </style> 
+    <link rel="stylesheet" href="regularseason_style.css">
 </head>
 <body>
     <div class="dashboard-grid">
         <div class="card header">
             <h1>Team Management Dashboard</h1>
         </div>
-        <div class="card">
-            <h1>Section 1</h1>
+        <div class="card"> 
+            <h1>Team Stats</h1>
         </div>
         <div class="card">
-            <h1>Section 2</h1>
+            <h1>Misc.</h1>
         </div>
         <div class="card">
-            <h1>Section 3</h1>
+            <h1>Player Stats</h1>
+            <div class="ros-full">
+                <div class="ros"><span id="QB">QB</span>: Health _, Moral _, Student _</div>
+                <div class="ros"><span id="RB">RB</span>: Health _, Moral _, Student _</div>
+                <div class="ros"><span id="WR1">WR1</span>: Health _, Moral _, Student _</div>
+                <div class="ros"><span id="WR2">WR2</span>: Health _, Moral _, Student _</div>
+                <div class="ros"><span id="TE">TE</span>: Health _, Moral _, Student _</span></div>
+                <div class="ros"><span id="OL">OL</span>: Health _, Moral _, Student _</div>
+                <div class="ros"><span id="DL">DL</span>: Health _, Moral _, Student _</div>
+                <div class="ros"><span id="LB">LB</span>: Health _, Moral _, Student _</div>
+                <div class="ros"><span id="CB">CB</span>: Health _, Moral _, Student _</div>
+                <div class="ros"><span id="S">S</span>: Health _, Moral _, Student _</div>
+                <div class="ros"><span id="K">K</span>: Health _, Moral _, Student _</div>
+                <div class="ros"><span id="SB1">SB1</span>: Health _, Moral _, Student _</div>
+                <div class="ros"><span id="SB2">SB2</span>: Health _, Moral _, Student _</div>
+                <div class="ros"><span id="SB3">SB3</span>: Health _, Moral _, Student _</div>
+                <div class="ros"><span id="SB4">SB4</span>: Health _, Moral _, Student _</div>
+                <div class="ros"><span id="SB5">SB5</span>: Health _, Moral _, Student _</div>
+            </div>
         </div>
         <div class="card">
-            <h1>Section 4</h1>
+            <h1>This Week</h1>
+            <h2>Opponent: _</h2>
+            <h2>Challenges:</h2>
+            <ol>
+                <li>_</li>
+                <li>_</li>
+                <li>_</li>
+            </ol>
         </div>
          <div class="card">
-            <h1>Section 5</h1>
+            <h1>Notes</h1>
         </div>
          <div class="card">
-            <h1>Section 6</h1>
+            <h1>Chances of Winning</h1>
+            <p>Win:</p>
+            <p>Loss:</p>
+            <p>Draw:</p>
         </div>
          <div class="card">
-            <h1>Section 7</h1>
+            <h1>A Placeholder</h1>
         </div>
          <div class="card">
-            <h1>Section 8</h1>
+            <h1>News</h1>
         </div>
     </div>
     <script src="script.js"></script>

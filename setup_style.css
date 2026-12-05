@@ -1,0 +1,67 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    text-align: center;
+    background-color: #f4f6f9;
+    gap: 15px;
+    font-family: "Press Start 2P", monospace;
+    justify-content: center;
+    padding: 20px;
+}
+
+h1, h2, p {
+    margin: 10px;
+}
+
+a {
+    text-decoration: none;
+}
+
+.ros-full {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 10px 15px;
+    width: 100%;
+    max-width: 1000px;
+    text-align: left;
+}
+
+.ros {
+    line-height: 1.4vh;
+    font-size: clamp(0.75rem, 2vw, 1rem);
+}
+
+.menu-button {
+    /* Removes browsers' default styling */
+    appearance: none;
+    background: #007bff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-family: "VT323", monospace;
+    font-size: 1rem;
+    /* Core setup process */
+    color: #ffffff;
+    cursor: pointer;
+    display: inline-flex;
+    
+    user-select: none;
+    /* Transitions opacity when interacted with */
+    transition: opacity 0.2s ease;
+}
+
+.menu-button:hover {
+    opacity: 0.75;
+}
+
+.menu-button:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 4px;
+}
