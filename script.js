@@ -4,6 +4,9 @@ let roster;
 let regionTeams = [];
 let regionSchedule = [];
 let developersChoice = false;
+let currentOpponent = [];
+let weekNumber = 0;
+let weeklyChallenges_RS = ["none", "none", "none"]
 
 // Retrieves data from customization.json
 async function retrieveJSON() {
@@ -130,8 +133,7 @@ function checkForSetupFinish() {
         createRegion();
         window.location.href = 'regularseason.html';
     } else {
-        alert("Please choose team name/color scheme & roster before moving on!")
-        return;
+        alert("Please choose team name/color scheme & roster before moving on!");
     }
 }
 
@@ -151,12 +153,51 @@ function createRegion() {
         }
     }
     for (let k = 0; k < 12; k++) {
-        let randomNum = Math.floor(Math.random() * 14) + 1;
+        let randomNum = Math.floor(Math.random() * 14);
         let team = regionTeams[randomNum];
         if (regionSchedule.includes(team)) {
             k--;
         } else {
             regionSchedule.push(team)
+        }
+    }
+}
+
+// This sets up for a new regular season week
+function startOfNewRSWeek() {
+    weekNumber++;
+    currentOpponent = regionSchedule[weekNumber - 1];
+    document.getElementById("currentOpponent").innerText = currentOpponent["name"];
+    // createWeeklyChallengesRS();
+    // winIndex();
+}
+
+// This creates the regular season weekly challenges and displays them
+function createWeeklyChallengesRS() {
+    let weeklyChallengesRS_choice1 = Math.floor(Math.random() * 100) + 1;
+    let weeklyChallengesRS_choice2 = Math.floor(Math.random() * 100) + 1;
+    let weeklyChallengesRS_choice3 = Math.floor(Math.random() * 100) + 1;
+    let numOfWeeklyChallengesRS = Math.floor(Math.random() * 100) + 1; // 50% chance for 1, 35% chance for 2, and 15% chance for 3 challenges to deal with
+    let weeklyChallengesRS_type = [];
+    if (weeklyChallengesRS_choice1 == 1) {
+        weeklyChallengesRS_type.push("budgetChange");
+    } else if (weeklyChallengesRS_choice1 > 1 && weeklyChallengesRS_choice1 <= 25) {
+        weeklyChallengesRS_type.push("adaptabilityChoice");
+    } else {
+        weeklyChallengesRS_type.push("studentProblem");
+    }
+    if (numOfWeeklyChallengesRS > 50) {   
+        if (weeklyChallengesRS_choice2 <= 15) {
+            weeklyChallengesRS_type.push("adaptabilityChoice");
+        } else {
+            weeklyChallengesRS_type.push("studentProblem");
+        }
+        if (numOfWeeklyChallengesRS > 85) {       
+        if (weeklyChallengesRS_choice3 <= 85) {
+            weeklyChallengesRS_type.push("adaptabilityChoice");
+        } else {
+            weeklyChallengesRS_type.push("studentProblem");
+        }
         }
     }
 }

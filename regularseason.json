@@ -1,0 +1,37 @@
+{
+    "news": {
+        "bestTeam": {
+            "praise": "{{best_team}} gets praised by local college football team.",
+            "pepRally": "{{best_team}} has a pep rally for their upcoming game.",
+            "coach": "Coach says {{best_team}} exceeded all expectations this season."
+        },
+        "randomTeam": {
+
+        },
+        "school": {
+
+        }
+    },
+    "weeklyTasks": {
+        "budgetChange": {
+            "decrease": "Your budget decreased by 5% due to a school emergency.",
+            "biggerDecrase": "Your budget decreased by 10% due to a lack of funding."
+        },
+        "studentProblem": {
+            "discipline1": "{{student}} got into a fight and must be kicked from all extracurriculars.",
+            "discipline2": "{{student}} skipped class and must be kicked from all extracurriculars.",
+            "discipline3": "{{student}} cheated on many exams and must be kicked from all extracurriculars.",
+            "discipline4": "{{student}} got grounded and is forced to drop football for the year.",
+            "gpa": "{{student}}'s GPA fell down too much so he is out of the team.",
+            "sick": "{{student}} is sick and must take a break.",
+            "minorInjury": "{{student}} had a minor injury and must sit out for a few weeks.",
+            "majorInjury": "{{student}} had a major injury and must quit football."
+        },
+        "adaptabilityChoice": {
+            "otherSports": "The track team's field is wet, so they ask to use your team's field.",
+            "badWeather": "Weather conditions are bad throughout your practices this week.",
+            "brokenEquipment": "Crucial training equipment broke, and it'll be harder to do practices.",
+            "demandForBreak": "The team wants a break, even though they will become worse."
+        }
+    }
+}
