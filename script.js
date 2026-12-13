@@ -1,4 +1,5 @@
 let customization_data = {};
+let regularseason_data = {}
 let ownTeam;
 let roster;
 let regionTeams = [];
@@ -6,19 +7,29 @@ let regionSchedule = [];
 let developersChoice = false;
 let currentOpponent = [];
 let weekNumber = 0;
-let weeklyChallenges_RS = ["none", "none", "none"]
+let weeklyChallengesRS = []
 
-// Retrieves data from customization.json
+// Retrieves data from JSON databases
 async function retrieveJSON() {
     try {
         const response = await fetch('customization.json');
         if (!response.ok) {
             throw new Error(`Error for JSON customization data! Status: ${response.status}`);
         } else {
-            customization_data = await response.json( );
+            customization_data = await response.json();
         }
     } catch (error) {
         console.error('Failed to load JSON customization data', error);
+    }
+    try {
+        const response = await fetch('regularseason.json');
+        if (!response.ok) {
+            throw new Error(`Error for JSON regular season data! Status: ${response.status}`);
+        } else {
+            regularseason_data = await response.json();
+        }
+    } catch (error) {
+        console.error('Failed to load JSON regular season data', error);
     }
 }
 
@@ -32,10 +43,10 @@ function randomName() {
     return fullName;
 } 
 
-// Retrieves a team name/colors
+// Retrieves team info
 function getTeam(choice) {
     if (choice == "random") {
-        choice = String(Math.floor(Math.random() * 50) + 1);
+        choice = String(Math.floor(Math.random() * 51) + 1);
     }
     const team = customization_data.teams[choice];
     team["wins"] = 0;
@@ -53,7 +64,8 @@ function randomRoster() {
         if (roster.includes(name)) {
             i--;
         } else {
-            roster.push(name)
+            let skill = Math.floor(Math.random() * 50) + 50;
+            roster.push([name, 100, skill]);
         }
     }
     return roster;
@@ -106,25 +118,25 @@ async function displayRandomRoster() {
     await retrieveJSON();
     roster = randomRoster();
     if (developersChoice) {
-        roster[0] = "Robert Duckington";
-        roster[1] = "Richard Duckington";
+        roster[0] = ["Robert Duckington", 100, 100];
+        roster[1] = ["Richard Duckington", 100, 100];
     }
-    document.getElementById("QB").innerText = roster[0];
-    document.getElementById("RB").innerText = roster[1];
-    document.getElementById("WR1").innerText = roster[2];
-    document.getElementById("WR2").innerText = roster[3];
-    document.getElementById("TE").innerText = roster[4];
-    document.getElementById("OL").innerText = roster[5];
-    document.getElementById("DL").innerText = roster[6];
-    document.getElementById("LB").innerText = roster[7];
-    document.getElementById("CB").innerText = roster[8];
-    document.getElementById("S").innerText = roster[9];
-    document.getElementById("K").innerText = roster[10];
-    document.getElementById("SB1").innerText = roster[11];
-    document.getElementById("SB2").innerText = roster[12];
-    document.getElementById("SB3").innerText = roster[13];
-    document.getElementById("SB4").innerText = roster[14];
-    document.getElementById("SB5").innerText = roster[15];
+    document.getElementById("QB").innerText = roster[0[0]];
+    document.getElementById("RB").innerText = roster[1[0]];
+    document.getElementById("WR1").innerText = roster[2[0]];
+    document.getElementById("WR2").innerText = roster[3[0]];
+    document.getElementById("TE").innerText = roster[4[0]];
+    document.getElementById("OL").innerText = roster[5[0]];
+    document.getElementById("DL").innerText = roster[6[0]];
+    document.getElementById("LB").innerText = roster[7[0]];
+    document.getElementById("CB").innerText = roster[8[0]];
+    document.getElementById("S").innerText = roster[9[0]];
+    document.getElementById("K").innerText = roster[10[0]];
+    document.getElementById("SB1").innerText = roster[11[0]];
+    document.getElementById("SB2").innerText = roster[12[0]];
+    document.getElementById("SB3").innerText = roster[13[0]];
+    document.getElementById("SB4").innerText = roster[14[0]];
+    document.getElementById("SB5").innerText = roster[15[0]];
 }
 
 // This checks if everything was done for setup.html
@@ -168,16 +180,16 @@ function startOfNewRSWeek() {
     weekNumber++;
     currentOpponent = regionSchedule[weekNumber - 1];
     document.getElementById("currentOpponent").innerText = currentOpponent["name"];
-    // createWeeklyChallengesRS();
+    // createWeeklyChallengesRS_output();
     // winIndex();
 }
 
-// This creates the regular season weekly challenges and displays them
-function createWeeklyChallengesRS() {
+// This creates the regular season weekly challenges and displays them - not finished
+function chooseWeeklyChallengesRS_output() {
     let weeklyChallengesRS_choice1 = Math.floor(Math.random() * 100) + 1;
     let weeklyChallengesRS_choice2 = Math.floor(Math.random() * 100) + 1;
     let weeklyChallengesRS_choice3 = Math.floor(Math.random() * 100) + 1;
-    let numOfWeeklyChallengesRS = Math.floor(Math.random() * 100) + 1; // 50% chance for 1, 35% chance for 2, and 15% chance for 3 challenges to deal with
+    let numOfWeeklyChallengesRS = Math.floor(Math.random() * 100) + 1; // 75% chance for 1, 20% chance for 2, and 5% chance for 3 challenges to deal with
     let weeklyChallengesRS_type = [];
     if (weeklyChallengesRS_choice1 == 1) {
         weeklyChallengesRS_type.push("budgetChange");
@@ -186,20 +198,78 @@ function createWeeklyChallengesRS() {
     } else {
         weeklyChallengesRS_type.push("studentProblem");
     }
-    if (numOfWeeklyChallengesRS > 50) {   
+    if (numOfWeeklyChallengesRS > 75) {   
         if (weeklyChallengesRS_choice2 <= 15) {
             weeklyChallengesRS_type.push("adaptabilityChoice");
         } else {
             weeklyChallengesRS_type.push("studentProblem");
         }
-        if (numOfWeeklyChallengesRS > 85) {       
-        if (weeklyChallengesRS_choice3 <= 85) {
-            weeklyChallengesRS_type.push("adaptabilityChoice");
-        } else {
-            weeklyChallengesRS_type.push("studentProblem");
-        }
+        if (numOfWeeklyChallengesRS > 95) {       
+            if (weeklyChallengesRS_choice3 <= 85) {
+                weeklyChallengesRS_type.push("adaptabilityChoice");
+            } else {
+                weeklyChallengesRS_type.push("studentProblem");
+            }
         }
     }
+    for (let challengeType in weeklyChallengesRS_type) {
+        if (challengeType == "budgetChange") {
+            let challengeRandomizer = Math.floor(Math.random * 5) + 1;
+            if (challengeRandomizer == 3) {
+                weeklyChallengesRS = regularseason_data["weeklyTasks"["biggerDecrease"]];
+                challenges.push("biggerDecrease");
+            } else {
+                weeklyChallengesRS = regularseason_data["weeklyTasks"["decrease"]];
+                challenges.push("decrease");
+            }
+        } else if (challengeType == "studentProblem") {
+            let challengeRandomizer = Math.floor(Math.random * 25) + 1;
+            if (challengeRandomizer <= 2) {
+                weeklyChallengesRS = regularseason_data["weeklyTasks"["discipline1"]];
+                challenges.push("discipline1");
+            } else if (challengeRandomizer <= 4) {
+                weeklyChallengesRS = regularseason_data["weeklyTasks"["discipline2"]];
+                challenges.push("discipline2");
+            } else if (challengeRandomizer <= 6) {
+                weeklyChallengesRS = regularseason_data["weeklyTasks"["discipline3"]];
+                challenges.push("discipline3");
+            } else if (challengeRandomizer <= 8) {
+                weeklyChallengesRS = regularseason_data["weeklyTasks"["discipline4"]];
+                challenges.push("discipline4");
+            } else if (challengeRandomizer <= 10) {
+                weeklyChallengesRS = regularseason_data["weeklyTasks"["discipline5"]];
+                challenges.push("discipline5");
+            } else if (challengeRandomizer <= 18) {
+                weeklyChallengesRS = regularseason_data["weeklyTasks"["sick"]];
+                challenges.push("sick");
+            } else if (challengeRandomizer <= 23) {
+                weeklyChallengesRS = regularseason_data["weeklyTasks"["minorInjury"]];
+                challenges.push("minorInjury");
+            } else {
+                weeklyChallengesRS = regularseason_data["weeklyTasks"["majorInjury"]];
+                challenges.push("majorInjury");
+            }
+        } else if (challengeType == "adaptabilityChoice") { 
+            let challengeRandomizer = Math.floor(Math.random * 5) + 1;
+            if (challengeRandomizer == 1) {
+                weeklyChallengesRS = regularseason_data["weeklyTasks"["otherSports"]];
+                challenges.push("otherSports");
+            } else if (challengeRandomizer == 2) {
+                weeklyChallengesRS = regularseason_data["weeklyTasks"["schoolPolicy"]];
+                challenges.push("schoolPolicy");
+            } else if (challengeRandomizer == 3) {
+                weeklyChallengesRS = regularseason_data["weeklyTasks"["badWeather"]];
+                challenges.push("badWeather");
+            } else if (challengeRandomizer == 4) {
+                weeklyChallengesRS = regularseason_data["weeklyTasks"["brokenEquipment"]];
+                challenges.push("brokenEquipment");
+            } else {
+                weeklyChallengesRS = regularseason_data["weeklyTasks"["demandForBreak"]];
+                challenges.push("demandForBreak");
+            }
+        }
+    }
+    // createWeeklyChallengesRS_logic();
 }
 
 // This decides one's chance of winning/losing
@@ -210,4 +280,14 @@ function winIndex() {
     3. Student Duties (GPA etc.)
     4. Opponent's Skill (collectively)
     5. Past Performance */
+}
+
+// This displays the news in the news tab
+function displayNews() {
+    let news_bestTeam = regularseason_data["news"["bestTeam"[Math.floor(Math.random * 2)]]];
+    let news_randomTeam = regularseason_data["news"["randomTeam"[Math.floor(Math.random * 2)]]];
+    let news_school = regularseason_data["news"["school"[Math.floor(Math.random * 7)]]];
+    document.getElementById("news_bestTeam").innerText = news_bestTeam;
+    document.getElementById("news_randomTeam").innerText = news_randomTeam;
+    document.getElementById("news_school").innerText = news_school;
 }

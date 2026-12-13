@@ -249,6 +249,11 @@
             "name": "Union Bears",
             "primary color": "#800000",
             "secondary color": "#000000"
+        },
+        "51": {
+            "name": "Duckville Duckingtons",
+            "primary color": "#1E6654",
+            "secondary color": "#BEB04F"
         }
     },
     "firstNames": [
