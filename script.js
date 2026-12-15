@@ -77,6 +77,7 @@ async function displayTeam() {
     await retrieveJSON();
     let input = prompt('Please enter a team name, a number between 1-50, or the word "random". Not following this will give you a random team.')
     if (input) {
+        input = input.toLowerCase();
         if (input === "random") {
             ownTeam = getTeam("random");   
         } else if (Number(input) >= 1 && Number(input) <= 50) {
@@ -86,7 +87,7 @@ async function displayTeam() {
         } else {
             let foundEntry = Object.entries(customization_data.teams).find(function(entry) {
                 let team = entry[1];
-                return team.name.toLowerCase().includes(inputInLowerCase);
+                return team.name.toLowerCase().includes(input);
             });
             if (foundEntry) {
                 let teamNum = foundEntry[0];
@@ -309,3 +310,31 @@ function displayNews() {
     document.getElementById("news_school").innerText = news_school;
 }
 
+// This function is the first of two that helps with storage --> fetches from storage
+function loadGame() {
+    if (localStorage.getItem('ownTeam') !== null) ownTeam = JSON.parse(localStorage.getItem('ownTeam'));
+    if (localStorage.getItem('roster') !== null) roster = JSON.parse(localStorage.getItem('roster'));
+    if (localStorage.getItem('regionTeams') !== null) regionTeams = JSON.parse(localStorage.getItem('regionTeams'));
+    if (localStorage.getItem('regionSchedule') !== null) regionSchedule = JSON.parse(localStorage.getItem('regionSchedule'));
+    if (localStorage.getItem('currentOpponent') !== null) currentOpponent = JSON.parse(localStorage.getItem('currentOpponent'));
+    if (localStorage.getItem('weeklyChallengesRS') !== null) weeklyChallengesRS = JSON.parse(localStorage.getItem('weeklyChallengesRS'));
+    if (localStorage.getItem('weekNumber') !== null) weekNumber = JSON.parseInt(localStorage.getItem('weekNumber'));
+    if (localStorage.getItem('budget') !== null) budget = JSON.parseInt(localStorage.getItem('budget'));
+    if (localStorage.getItem('developersChoice') !== null) developersChoice = JSON.parse(localStorage.getItem('developersChoice'));
+}
+
+// This function is the second of two that helps with storage --> updates storage
+function saveGame() {
+    localStorage.setItem('ownTeam', JSON.stringify(ownTeam));
+    localStorage.setItem('roster', JSON.stringify(roster));
+    localStorage.setItem('regionTeams', JSON.stringify(regionTeams));
+    localStorage.setItem('regionSchedule', JSON.stringify(regionSchedule));
+    localStorage.setItem('currentOpponent', JSON.stringify(currentOpponent));
+    localStorage.setItem('weeklyChallengesRS', JSON.stringify(weeklyChallengesRS));
+    localStorage.setItem('weekNumber', weekNumber);
+    localStorage.setItem('budget', budget);
+    localStorage.setItem('developersChoice', JSON.stringify(developersChoice));
+}
+
+loadGame();
+setInterval(saveGame, 1000);
