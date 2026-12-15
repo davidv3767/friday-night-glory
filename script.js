@@ -174,11 +174,13 @@ function createRegion() {
             regionSchedule.push(team)
         }
     }
+    startOfNewRSWeek();
 }
 
 // This sets up for a new regular season week
 function startOfNewRSWeek() {
     weekNumber++;
+    document.getElementById("weekNumber").innerText = weekNumber;
     currentOpponent = regionSchedule[weekNumber - 1];
     document.getElementById("currentOpponent").innerText = currentOpponent["name"];
     // createWeeklyChallengesRS_output();
@@ -273,24 +275,28 @@ function createWeeklyChallengesRS_output() {
     // createWeeklyChallengesRS_logic(challenges);
 }
 
+// This has the logic for the regular season weekly challenges
 function createWeeklyChallengesRS_logic(challenges) {
-
+    // This will have the logic for each challenge as needed
+    for (let challenge in challenges) {
+        if (challenge == "decrease") {
+            budget = budget * 0.95;
+        } else if (challenge == "biggerDecrease") {
+            budget = budget * 0.9;
+        }
+    }
 }
 
 // This decides one's chance of winning/losing
 function winIndex() {
-    /* Factors: 
-    1. Team Happiness
-    2. Team Skill (each player)
-    3. Student Duties (GPA etc.)
-    4. Opponent's Skill (collectively)
-    5. Past Performance */
-    let overallTeamHappiness;
-    let overallTeamSkill;
-    let opponentSkill;
-    let pastPerformanceIndex;
+    // Five factors decide win index
+    let overallTeamHappiness = Math.floor((0 /* will change later to sum of players' happiness */) / 16); // factor #1
+    let overallTeamSkill = Math.floor((0 /* will change later to sum of players' skill */) / 16); // factor #2 (#3 --> weekly challenges impact #1 & #2)
+    let opponentSkill; // factor #4
+    let pastPerformanceIndex; // factor #5
+    // Two overarching factors
     let teamPerformance = (overallTeamHappiness * overallTeamSkill) / 100;
-    let difficulty = (overopponentSkillallTeamHappiness * pastPerformanceIndex) / 100;
+    let difficulty = (overopponentSkillallTeamHappiness * pastPerformanceIndex) / 100; 
 }
 
 // This displays the news in the news tab
