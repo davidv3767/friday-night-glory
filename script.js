@@ -9,6 +9,7 @@ let currentOpponent = [];
 let weekNumber = 0;
 let weeklyChallengesRS = [];
 let budget = 100000;
+let gameChances = [0, 0, 0];
 
 // Retrieves data from JSON databases
 async function retrieveJSON() {
@@ -75,12 +76,12 @@ function randomRoster() {
 // Asks for prompt of choice/random team & updates team info to HTML
 async function displayTeam() {
     await retrieveJSON();
-    let input = prompt('Please enter a team name, a number between 1-50, or the word "random". Not following this will give you a random team.')
+    let input = prompt('Please enter a team name, a number between 1-51, or the word "random". Not following this will give you a random team.')
     if (input) {
         input = input.toLowerCase();
         if (input === "random") {
             ownTeam = getTeam("random");   
-        } else if (Number(input) >= 1 && Number(input) <= 50) {
+        } else if (Number(input) >= 1 && Number(input) <= 51) {
             ownTeam = getTeam(input);
         } else if (input == "you know me") {
             developersTeam();
@@ -157,7 +158,7 @@ function createRegion() {
     for (let i = 0; i < 15; i++) {
         let regionTeam = getTeam("random");
         regionTeam["roster"] = randomRoster();
-        regionTeam["skill"] = Math.floor(Math.random() * 20) + 1;
+        regionTeam["skill"] = Math.floor(Math.random() * 100) + 1;
         regionTeam["luck"] = Math.floor(Math.random() * 5) + 1;
         if (regionTeam["name"] != ownTeam["name"] && !regionNames.includes(regionTeam["name"])) { 
             regionNames.push(regionTeam["name"])
@@ -184,8 +185,8 @@ function startOfNewRSWeek() {
     document.getElementById("weekNumber").innerText = weekNumber;
     currentOpponent = regionSchedule[weekNumber - 1];
     document.getElementById("currentOpponent").innerText = currentOpponent["name"];
-    // createWeeklyChallengesRS_output();
-    // winIndex();
+    createWeeklyChallengesRS_output();
+    winIndex();
 }
 
 // This creates the regular season weekly challenges and displays them - not finished
@@ -202,6 +203,7 @@ function createWeeklyChallengesRS_output() {
     } else {
         weeklyChallengesRS_type.push("studentProblem");
     }
+    // Giant statement for randomizing challenge TYPES at set proportions
     if (numOfWeeklyChallengesRS > 75) {   
         if (weeklyChallengesRS_choice2 <= 15) {
             weeklyChallengesRS_type.push("adaptabilityChoice");
@@ -216,6 +218,7 @@ function createWeeklyChallengesRS_output() {
             }
         }
     }
+    // Giant statement for randomizing challenges based on types at set proportions
     for (let challengeType in weeklyChallengesRS_type) {
         if (challengeType == "budgetChange") {
             let challengeRandomizer = Math.floor(Math.random * 5) + 1;
@@ -273,31 +276,60 @@ function createWeeklyChallengesRS_output() {
             }
         }
     }
-    // createWeeklyChallengesRS_logic(challenges);
+    createWeeklyChallengesRS_logic(challenges);
 }
 
-// This has the logic for the regular season weekly challenges
+// This has the logic for the regular season weekly challenges as needed
 function createWeeklyChallengesRS_logic(challenges) {
-    // This will have the logic for each challenge as needed
     for (let challenge in challenges) {
         if (challenge == "decrease") {
             budget = budget * 0.95;
         } else if (challenge == "biggerDecrease") {
             budget = budget * 0.9;
+        } else if (challenge == "discipline1") {
+            // To be written
         }
     }
 }
 
-// This decides one's chance of winning/losing
+// This decides one's chance of winning/losing using four factors
 function winIndex() {
-    // Five factors decide win index
-    let overallTeamHappiness = Math.floor((0 /* will change later to sum of players' happiness */) / 16); // factor #1
-    let overallTeamSkill = Math.floor((0 /* will change later to sum of players' skill */) / 16); // factor #2 (#3 --> weekly challenges impact #1 & #2)
-    let opponentSkill; // factor #4
-    let pastPerformanceIndex; // factor #5
-    // Two overarching factors
-    let teamPerformance = (overallTeamHappiness * overallTeamSkill) / 100;
-    let difficulty = (overopponentSkillallTeamHappiness * pastPerformanceIndex) / 100; 
+    /* Fetching factors and combining them */
+    const teamHappiness = averageTeamMetric(roster, "morale"); // factor #1 - average of players' happiness
+    document.getElementById("teamHappiness").innerText = teamHappiness;
+    const teamSkill = averageTeamMetric(roster, "skill"); // factor #2 - average of players' skill
+    document.getElementById("teamSkill").innerText = teamSkill;
+    const opponentSkill = currentOpponent["skill"]; // factor #3 - other team's generic skill metric
+    const pastPerformance = Math.floor(ownTeam["wins"] - ownTeam["losses"] / 2); // factor #4 - deviation from average record
+    const teamPerformance = (teamHappiness + (overallTeamSkill * 2)) / 3; // your team's generic performance metric (1 & 2)
+    const opponentPerformance = max(opponentSkill + (5 * teamPerformance), 100); // other team's generic performance metric (3 & 4)
+    const performanceDifference = teamPerformance - opponentPerformance;
+    /* Calculating chances */
+    const rawWinChance = 1 / (1 + Math.exp(-performanceDifference / 15));
+    gameChances[1] = maxDraw * Math.exp(-(performanceDifference * performanceDifference) / (2 * (15 ** 2)));
+    gameChances[0] = rawWinChance * (1 - gameChances[1]);
+    gameChances[2] = (1 - rawWinChance) * (1 - gameChances[1]);
+    document.getElementById("winChance").innerText = Math.round(gameChances[0] * 100);
+    document.getElementById("drawChance").innerText = Math.round(gameChances[1] * 100);
+    document.getElementById("lossChance").innerText = Math.round(gameChances[2] * 100);
+}
+
+// This takes the average of your team's happiness
+function averageTeamMetric(teamRoster, metric) {
+    let metricMeasuredNum;
+    if (metric == "morale") {
+        metricMeasuredNum = 1;
+    } else if (metric == "skill") {
+        metricMeasuredNum = 2;
+    }
+    if (!Array.isArray(teamRoster) || teamRoster.length == 0) {
+        return 0;
+    }
+    return Math.floor (
+        teamRoster.reduce(function (total, player) {
+            return total + player[metricMeasuredNum];
+        }, 0) / (teamRoster.length)
+    );
 }
 
 // This displays the news in the news tab
@@ -323,7 +355,7 @@ function loadGame() {
     if (localStorage.getItem('developersChoice') !== null) developersChoice = JSON.parse(localStorage.getItem('developersChoice'));
 }
 
-// This function is the second of two that helps with storage --> updates storage
+// This function is the second of two that helps with storage --> updates storage every second
 function saveGame() {
     localStorage.setItem('ownTeam', JSON.stringify(ownTeam));
     localStorage.setItem('roster', JSON.stringify(roster));
