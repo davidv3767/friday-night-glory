@@ -32,6 +32,19 @@ body {
     justify-content: start;
 }
 
+.card textarea {
+    width: 100%;
+    flex: 1;
+    resize: none;
+    background: #111111;
+    color: #ffffff;
+    border: 1px solid #444444;
+    border-radius: 4px;
+    padding: 10px;
+    font-family: "VT323", monospace;
+    font-size: 1rem;
+}
+
 .header {
     grid-row: 1;
     grid-column: 2;

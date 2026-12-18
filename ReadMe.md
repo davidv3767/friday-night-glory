@@ -1,3 +1,10 @@
-FNG ReadMe coming soon...
+# Friday Night Glory (FNG)
 
-Demo at https://davidv3767.github.io/friday-night-glory/
+## What is FNG?
+COMING SOON
+
+## Where can you play it?
+You can play it at this GitHub Pages website: https://davidv3767.github.io/friday-night-glory/. Enjoy FNG!
+
+## How do you play it?
+COMING SOON

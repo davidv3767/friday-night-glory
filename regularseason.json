@@ -21,11 +21,12 @@
     },
     "weeklyTasks": {
         "decrease": "Your budget decreased by 5% due to a school emergency.",
-        "biggerDecrase": "Your budget decreased by 10% due to a lack of funding.",
+        "biggerDecrrase": "Your budget decreased by 10% due to a lack of funding.",
         "discipline1": "{{student}} got into a fight and must be kicked from all extracurriculars.",
         "discipline2": "{{student}} skipped class and must be kicked from all extracurriculars.",
         "discipline3": "{{student}} cheated on many exams and must be kicked from all extracurriculars.",
         "discipline4": "{{student}} got grounded and is forced to drop football for the year.",
+        "discipline5": "{{student}} did bad stuff and must take a 2-week break from all extracurriculars.",
         "gpa": "{{student}}'s GPA fell down too much so he is out of the team.",
         "sick": "{{student}} is sick and must take a break.",
         "minorInjury": "{{student}} had a minor injury and must sit out for a few weeks.",
